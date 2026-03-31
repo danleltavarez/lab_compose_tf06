@@ -1,0 +1,29 @@
+version: "3.8"
+
+services:
+  web:
+    build:
+      context: ./nginx
+      dockerfile: Dockerfile
+    container_name: lab_web
+    ports:
+      - "8080:80"
+    depends_on:
+      - cache
+    networks:
+      - lab_network
+
+  cache:
+    image: redis:alpine
+    container_name: lab_cache
+    volumes:
+      - redis_data:/data
+    networks:
+      - lab_network
+
+volumes:
+  redis_data:
+
+networks:
+  lab_network:
+    driver: bridge
